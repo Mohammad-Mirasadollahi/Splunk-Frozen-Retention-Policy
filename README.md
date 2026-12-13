@@ -34,6 +34,13 @@ Override defaults with `SCRIPT_PATH` / `PYTHON_BIN` env vars when running the in
 ```
 index=index1,size=100,days=7
 ```
+
+| Key | Unit | Meaning |
+| --- | --- | --- |
+| `index` | name | Directory name directly under the frozen path |
+| `size` | **MB (MiB)** | Max size of the index. 1 MB here = 1,048,576 bytes (1024 x 1024), same as `du -m`. Measured as **disk usage** (allocated blocks), not apparent file size. Example: `size=100` = 100 MiB (about 104.86 million bytes). |
+| `days` | days | Max age of a file, from its modification time (mtime) |
+
 `retention=` is still accepted as an alias of `days=`. Invalid lines are skipped and logged as
 `action="config_line_ignored"`.
 
